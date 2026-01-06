@@ -19,42 +19,122 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white relative overflow-hidden">
+    <footer style={{
+      backgroundColor: '#111827',
+      color: 'white',
+      position: 'relative',
+      overflow: 'hidden'
+    }}>
       {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-40 h-40 bg-[#EF4444] rounded-full opacity-10 -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-60 h-60 bg-[#FBBF24] rounded-full opacity-10 translate-x-1/2 translate-y-1/2" />
+      <div style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '160px',
+        height: '160px',
+        backgroundColor: '#EF4444',
+        borderRadius: '50%',
+        opacity: 0.1,
+        transform: 'translate(-50%, -50%)'
+      }} />
+      <div style={{
+        position: 'absolute',
+        bottom: 0,
+        right: 0,
+        width: '240px',
+        height: '240px',
+        backgroundColor: '#FBBF24',
+        borderRadius: '50%',
+        opacity: 0.1,
+        transform: 'translate(50%, 50%)'
+      }} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div style={{
+        maxWidth: '1280px',
+        margin: '0 auto',
+        padding: '0 16px',
+        position: 'relative',
+        zIndex: 10
+      }}>
         {/* Main Footer */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="footer-grid" style={{
+          padding: '64px 0',
+          display: 'grid',
+          gap: '48px'
+        }}>
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="relative">
-                <div className="w-12 h-12 bg-[#EF4444] rounded-full flex items-center justify-center">
-                  <span className="font-heading text-white text-xl">Oh!</span>
+          <div>
+            <Link to="/" style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              marginBottom: '16px',
+              textDecoration: 'none'
+            }}>
+              <div style={{ position: 'relative' }}>
+                <div style={{
+                  width: '48px',
+                  height: '48px',
+                  backgroundColor: '#EF4444',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}>
+                  <span className="font-heading" style={{ color: 'white', fontSize: '20px' }}>Oh!</span>
                 </div>
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#FBBF24] rounded-full" />
+                <div style={{
+                  position: 'absolute',
+                  top: '-4px',
+                  right: '-4px',
+                  width: '16px',
+                  height: '16px',
+                  backgroundColor: '#FBBF24',
+                  borderRadius: '50%'
+                }} />
               </div>
-              <span className="font-heading text-2xl text-white">Dokter Oh</span>
+              <span className="font-heading" style={{ fontSize: '24px', color: 'white' }}>Dokter Oh</span>
             </Link>
-            <p className="text-gray-400 text-sm mb-6">
+            <p style={{
+              color: '#9ca3af',
+              fontSize: '14px',
+              marginBottom: '24px',
+              lineHeight: 1.6
+            }}>
               We Cure Boring Events! Event organizer yang bikin gathering, workshop, dan corporate event jadi memorable.
             </p>
-            <div className="flex gap-4">
+            <div style={{ display: 'flex', gap: '16px' }}>
               <motion.a
                 href="https://instagram.com/dokter.oh"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.1, rotate: 5 }}
-                className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center"
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+                  borderRadius: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'white'
+                }}
               >
                 <Instagram size={20} />
               </motion.a>
               <motion.a
                 href="mailto:hello@dokteroh.id"
                 whileHover={{ scale: 1.1, rotate: -5 }}
-                className="w-10 h-10 bg-[#EF4444] rounded-xl flex items-center justify-center"
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  backgroundColor: '#EF4444',
+                  borderRadius: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'white'
+                }}
               >
                 <Mail size={20} />
               </motion.a>
@@ -63,7 +143,16 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.1, rotate: 5 }}
-                className="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center"
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  backgroundColor: '#22c55e',
+                  borderRadius: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'white'
+                }}
               >
                 <Phone size={20} />
               </motion.a>
@@ -72,13 +161,24 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-heading text-xl mb-4 text-[#FBBF24]">Services</h4>
-            <ul className="space-y-3">
+            <h4 className="font-heading" style={{
+              fontSize: '20px',
+              marginBottom: '16px',
+              color: '#FBBF24'
+            }}>Services</h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {footerLinks.services.map((link) => (
-                <li key={link.path}>
+                <li key={link.path} style={{ marginBottom: '12px' }}>
                   <Link
                     to={link.path}
-                    className="text-gray-400 hover:text-white transition-colors text-sm"
+                    style={{
+                      color: '#9ca3af',
+                      textDecoration: 'none',
+                      fontSize: '14px',
+                      transition: 'color 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => e.target.style.color = 'white'}
+                    onMouseLeave={(e) => e.target.style.color = '#9ca3af'}
                   >
                     {link.label}
                   </Link>
@@ -89,13 +189,24 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="font-heading text-xl mb-4 text-[#FBBF24]">Company</h4>
-            <ul className="space-y-3">
+            <h4 className="font-heading" style={{
+              fontSize: '20px',
+              marginBottom: '16px',
+              color: '#FBBF24'
+            }}>Company</h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {footerLinks.company.map((link) => (
-                <li key={link.path}>
+                <li key={link.path} style={{ marginBottom: '12px' }}>
                   <Link
                     to={link.path}
-                    className="text-gray-400 hover:text-white transition-colors text-sm"
+                    style={{
+                      color: '#9ca3af',
+                      textDecoration: 'none',
+                      fontSize: '14px',
+                      transition: 'color 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => e.target.style.color = 'white'}
+                    onMouseLeave={(e) => e.target.style.color = '#9ca3af'}
                   >
                     {link.label}
                   </Link>
@@ -106,31 +217,57 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-heading text-xl mb-4 text-[#FBBF24]">Contact Us</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <Phone size={18} className="text-[#EF4444] mt-1 flex-shrink-0" />
+            <h4 className="font-heading" style={{
+              fontSize: '20px',
+              marginBottom: '16px',
+              color: '#FBBF24'
+            }}>Contact Us</h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              <li style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '12px',
+                marginBottom: '16px'
+              }}>
+                <Phone size={18} style={{ color: '#EF4444', marginTop: '4px', flexShrink: 0 }} />
                 <div>
-                  <p className="text-white font-medium">WhatsApp</p>
-                  <a href="https://wa.me/6281234567890" className="text-gray-400 text-sm hover:text-white">
+                  <p style={{ color: 'white', fontWeight: 500, marginBottom: '4px' }}>WhatsApp</p>
+                  <a href="https://wa.me/6281234567890" style={{
+                    color: '#9ca3af',
+                    fontSize: '14px',
+                    textDecoration: 'none'
+                  }}>
                     0812-DOKTEROH
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-3">
-                <Mail size={18} className="text-[#EF4444] mt-1 flex-shrink-0" />
+              <li style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '12px',
+                marginBottom: '16px'
+              }}>
+                <Mail size={18} style={{ color: '#EF4444', marginTop: '4px', flexShrink: 0 }} />
                 <div>
-                  <p className="text-white font-medium">Email</p>
-                  <a href="mailto:hello@dokteroh.id" className="text-gray-400 text-sm hover:text-white">
+                  <p style={{ color: 'white', fontWeight: 500, marginBottom: '4px' }}>Email</p>
+                  <a href="mailto:hello@dokteroh.id" style={{
+                    color: '#9ca3af',
+                    fontSize: '14px',
+                    textDecoration: 'none'
+                  }}>
                     hello@dokteroh.id
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-[#EF4444] mt-1 flex-shrink-0" />
+              <li style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '12px'
+              }}>
+                <MapPin size={18} style={{ color: '#EF4444', marginTop: '4px', flexShrink: 0 }} />
                 <div>
-                  <p className="text-white font-medium">Office</p>
-                  <p className="text-gray-400 text-sm">
+                  <p style={{ color: 'white', fontWeight: 500, marginBottom: '4px' }}>Office</p>
+                  <p style={{ color: '#9ca3af', fontSize: '14px' }}>
                     Jakarta, Indonesia
                   </p>
                 </div>
@@ -140,18 +277,59 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="py-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-gray-400 text-sm">
+        <div className="footer-bottom" style={{
+          padding: '24px 0',
+          borderTop: '1px solid #1f2937',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '16px'
+        }}>
+          <p style={{ color: '#9ca3af', fontSize: '14px' }}>
             © 2024 Dokter Oh. All rights reserved.
           </p>
-          <p className="text-gray-400 text-sm flex items-center gap-1">
-            Created with <Heart size={14} className="text-[#EF4444] fill-current" /> by{' '}
-            <a href="https://creativism.id" target="_blank" rel="noopener noreferrer" className="text-[#FBBF24] hover:underline">
+          <p style={{
+            color: '#9ca3af',
+            fontSize: '14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px'
+          }}>
+            Created with <Heart size={14} style={{ color: '#EF4444', fill: '#EF4444' }} /> by{' '}
+            <a href="https://creativism.id" target="_blank" rel="noopener noreferrer" style={{
+              color: '#FBBF24',
+              textDecoration: 'none'
+            }}>
               Creativism
             </a>
           </p>
         </div>
       </div>
+
+      <style>{`
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+        @media (min-width: 640px) {
+          .footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .footer-bottom {
+            flex-direction: row;
+            text-align: left;
+          }
+        }
+        @media (min-width: 1024px) {
+          .footer-grid {
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+          }
+        }
+      `}</style>
     </footer>
   );
 }

@@ -30,69 +30,120 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white shadow-lg py-2' : 'bg-transparent py-4'
-      }`}
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        transition: 'all 0.3s ease',
+        backgroundColor: scrolled ? 'white' : 'transparent',
+        boxShadow: scrolled ? '0 4px 6px -1px rgba(0,0,0,0.1)' : 'none',
+        padding: scrolled ? '8px 0' : '16px 0'
+      }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      <div style={{
+        maxWidth: '1280px',
+        margin: '0 auto',
+        padding: '0 16px'
+      }}>
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          height: '56px'
+        }}>
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
             <motion.div
               whileHover={{ rotate: [0, -10, 10, -10, 0] }}
               transition={{ duration: 0.5 }}
-              className="relative"
+              style={{ position: 'relative' }}
             >
-              <div className="w-12 h-12 bg-[#EF4444] rounded-full flex items-center justify-center">
-                <span className="font-heading text-white text-xl">Oh!</span>
+              <div style={{
+                width: '48px',
+                height: '48px',
+                backgroundColor: '#EF4444',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                <span className="font-heading" style={{ color: 'white', fontSize: '18px' }}>Oh!</span>
               </div>
-              <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#FBBF24] rounded-full" />
+              <div style={{
+                position: 'absolute',
+                top: '-4px',
+                right: '-4px',
+                width: '16px',
+                height: '16px',
+                backgroundColor: '#FBBF24',
+                borderRadius: '50%'
+              }} />
             </motion.div>
-            <div className="hidden sm:block">
-              <span className="font-heading text-2xl text-gray-900">Dokter Oh</span>
-              <p className="text-xs text-gray-500 -mt-1">We Cure Boring Events!</p>
+            <div className="logo-text">
+              <span className="font-heading" style={{ fontSize: '24px', color: '#111827', display: 'block' }}>Dokter Oh</span>
+              <p style={{ fontSize: '11px', color: '#6b7280', marginTop: '-4px' }}>We Cure Boring Events!</p>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="desktop-nav" style={{
+            display: 'none',
+            alignItems: 'center',
+            gap: '32px'
+          }}>
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className="relative group"
+                style={{
+                  position: 'relative',
+                  textDecoration: 'none',
+                  fontWeight: 500,
+                  fontSize: '15px',
+                  color: location.pathname === link.path ? '#EF4444' : '#374151',
+                  transition: 'color 0.2s ease'
+                }}
               >
-                <span
-                  className={`font-medium transition-colors ${
-                    location.pathname === link.path
-                      ? 'text-[#EF4444]'
-                      : 'text-gray-700 hover:text-[#EF4444]'
-                  }`}
-                >
-                  {link.label}
-                </span>
-                <motion.span
-                  className="absolute -bottom-1 left-0 h-0.5 bg-[#EF4444]"
-                  initial={{ width: 0 }}
-                  animate={{
-                    width: location.pathname === link.path ? '100%' : 0,
-                  }}
-                  whileHover={{ width: '100%' }}
-                  transition={{ duration: 0.2 }}
-                />
+                {link.label}
+                {location.pathname === link.path && (
+                  <span style={{
+                    position: 'absolute',
+                    bottom: '-4px',
+                    left: 0,
+                    right: 0,
+                    height: '2px',
+                    backgroundColor: '#EF4444',
+                    borderRadius: '1px'
+                  }} />
+                )}
               </Link>
             ))}
           </div>
 
           {/* CTA Button & Mobile Menu */}
-          <div className="flex items-center gap-4">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <motion.a
               href="https://wa.me/6281234567890"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="hidden sm:flex items-center gap-2 btn-primary text-sm"
+              className="cta-button"
+              style={{
+                display: 'none',
+                alignItems: 'center',
+                gap: '8px',
+                backgroundColor: '#EF4444',
+                color: 'white',
+                padding: '10px 20px',
+                borderRadius: '9999px',
+                fontWeight: 600,
+                fontSize: '14px',
+                textDecoration: 'none',
+                transition: 'all 0.3s ease'
+              }}
             >
               <MessageCircle size={18} />
               Let's Talk!
@@ -101,7 +152,17 @@ export default function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-2 text-gray-700 hover:text-[#EF4444]"
+              className="mobile-menu-btn"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '8px',
+                backgroundColor: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
+                color: '#374151'
+              }}
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -116,9 +177,16 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t"
+            style={{
+              backgroundColor: 'white',
+              borderTop: '1px solid #e5e7eb'
+            }}
           >
-            <div className="max-w-7xl mx-auto px-4 py-4 space-y-2">
+            <div style={{
+              maxWidth: '1280px',
+              margin: '0 auto',
+              padding: '16px'
+            }}>
               {navLinks.map((link, index) => (
                 <motion.div
                   key={link.path}
@@ -128,11 +196,17 @@ export default function Navbar() {
                 >
                   <Link
                     to={link.path}
-                    className={`block py-3 px-4 rounded-xl font-medium transition-colors ${
-                      location.pathname === link.path
-                        ? 'bg-[#EF4444] text-white'
-                        : 'text-gray-700 hover:bg-gray-100'
-                    }`}
+                    style={{
+                      display: 'block',
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      fontWeight: 500,
+                      textDecoration: 'none',
+                      marginBottom: '8px',
+                      backgroundColor: location.pathname === link.path ? '#EF4444' : 'transparent',
+                      color: location.pathname === link.path ? 'white' : '#374151',
+                      transition: 'all 0.2s ease'
+                    }}
                   >
                     {link.label}
                   </Link>
@@ -145,7 +219,19 @@ export default function Navbar() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: navLinks.length * 0.1 }}
-                className="flex items-center justify-center gap-2 btn-primary w-full mt-4"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  backgroundColor: '#EF4444',
+                  color: 'white',
+                  padding: '14px 24px',
+                  borderRadius: '9999px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  marginTop: '16px'
+                }}
               >
                 <MessageCircle size={18} />
                 Let's Talk!
@@ -154,6 +240,39 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <style>{`
+        .logo-text {
+          display: none;
+        }
+        .desktop-nav {
+          display: none !important;
+        }
+        .cta-button {
+          display: none !important;
+        }
+        .mobile-menu-btn {
+          display: flex !important;
+        }
+
+        @media (min-width: 640px) {
+          .logo-text {
+            display: block;
+          }
+          .cta-button {
+            display: flex !important;
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .desktop-nav {
+            display: flex !important;
+          }
+          .mobile-menu-btn {
+            display: none !important;
+          }
+        }
+      `}</style>
     </nav>
   );
 }
