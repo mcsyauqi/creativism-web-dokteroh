@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-red-brand: #EF4444;
+  --color-yellow-brand: #FBBF24;
+  --color-blue-brand: #3B82F6;
+  --color-cream: #FFFBEB;
+  --color-cream-dark: #FEF3C7;
+
+  /* Typography */
+  --font-heading: "Bangers", cursive;
+  --font-body: "Poppins", sans-serif;
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: #1f2937;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Heading font class */
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-red-brand);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-yellow-brand);
+  color: #1f2937;
+}
+
+/* Memphis pattern background */
+.memphis-pattern {
+  background-image:
+    radial-gradient(circle at 20% 80%, var(--color-yellow-brand) 3px, transparent 3px),
+    radial-gradient(circle at 80% 20%, var(--color-blue-brand) 2px, transparent 2px),
+    radial-gradient(circle at 40% 40%, var(--color-red-brand) 2px, transparent 2px),
+    radial-gradient(circle at 60% 60%, var(--color-yellow-brand) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 90% 90%, var(--color-blue-brand) 2.5px, transparent 2.5px);
+  background-size: 100px 100px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-red-brand), var(--color-yellow-brand));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button hover effects */
+.btn-primary {
+  background-color: var(--color-red-brand);
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+}
+
+.btn-primary:hover {
+  background-color: white;
+  color: var(--color-red-brand);
+  border-color: var(--color-red-brand);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--color-yellow-brand);
+  color: #1f2937;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+}
+
+.btn-secondary:hover {
+  background-color: white;
+  color: #1f2937;
+  border-color: var(--color-yellow-brand);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-red-brand);
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 3px solid var(--color-red-brand);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-red-brand);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+}
+
+/* Card styles */
+.card {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Blob shapes */
+.blob-1 {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  animation: blob-morph 8s ease-in-out infinite;
+}
+
+.blob-2 {
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  animation: blob-morph 8s ease-in-out infinite reverse;
+}
+
+@keyframes blob-morph {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Spin animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+/* Masonry grid */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-auto-rows: 10px;
+  gap: 20px;
+}
+
+.masonry-item-small {
+  grid-row-end: span 25;
+}
+
+.masonry-item-medium {
+  grid-row-end: span 30;
+}
+
+.masonry-item-large {
+  grid-row-end: span 35;
+}
+
+/* Zigzag border */
+.zigzag-top {
+  position: relative;
+}
+
+.zigzag-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(135deg, var(--color-cream) 25%, transparent 25%) -25px 0,
+              linear-gradient(225deg, var(--color-cream) 25%, transparent 25%) -25px 0,
+              linear-gradient(315deg, var(--color-cream) 25%, transparent 25%),
+              linear-gradient(45deg, var(--color-cream) 25%, transparent 25%);
+  background-size: 50px 20px;
+}
